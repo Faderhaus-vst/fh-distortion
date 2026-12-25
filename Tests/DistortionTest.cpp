@@ -129,13 +129,13 @@ int main()
         r.check (worst < 1.0e-6f, "Stille bleibt still (alle Typen, Bias -70 %, +48 dB)");
     }
 
-    // Pegel mit Standardwerten: 1 kHz bei -18 dBFS wird höchstens so viel lauter wie bei kHs (+5,6 dB)
+    // Pegel mit Standardwerten: 1 kHz bei -18 dBFS wird höchstens so viel lauter wie bei der Referenz (+5,6 dB)
     {
         const float in = juce::Decibels::decibelsToGain (-18.0f);
         auto x = sine (1000.0, 1.0, sr, in);
         make()->process (x, DistortionDsp::Settings {});
         const float gain = toDb (magnitudeAt (x, 1000.0, sr, 0, 12000, 36000)) + 18.0f;
-        r.check (gain > 4.0f && gain < 6.5f, "Standardwerte, -18 dBFS: " + fmt (gain, 1) + " dB lauter (kHs +5,6, vorher +11,5)");
+        r.check (gain > 4.0f && gain < 6.5f, "Standardwerte, -18 dBFS: " + fmt (gain, 1) + " dB lauter (Referenz +5,6, vorher +11,5)");
     }
 
     // Spread: Mono wird stereo (links stärker verzerrt), bei 0 % bleiben beide Kanäle gleich

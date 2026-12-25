@@ -23,7 +23,7 @@ public:
         layout.add (pb::floatParam ("bias", "param.bias", -100.0f, 100.0f, 0.0f, "%", 0.0f, 0));
         layout.add (pb::floatParam ("tone", "param.tone", -100.0f, 100.0f, 0.0f, "%", 0.0f, 0));
         layout.add (pb::percentParam ("mix", "param.mix", 1.0f));
-        // seit 1.0.0-Vergleich mit kHs: hinten angehängt, damit gespeicherte Zustände weiter laden
+        // seit 1.0.0-Vergleich mit der Referenz: hinten angehängt, damit gespeicherte Zustände weiter laden
         layout.add (pb::percentParam ("spread", "param.spread", 0.0f));
         layout.add (pb::percentParam ("dynamics", "param.dynamics", 0.0f));
         layout.add (pb::boolParam ("dc", "param.dc", true));
